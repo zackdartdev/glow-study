@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowStudy - Aprenda Ciências de Forma Simples</title>
+    <style>
+        /* Estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        :root {
+            --primary: #6a89cc; /* Azul suave */
+            --secondary: #a29bfe; /* Lilás suave */
+            --accent: #ffb6c1; /* Rosa pastel */
+            --light: #f7f7f7; /* Cinza muito claro */
+            --dark: #4a4a4a; /* Cinza escuro para texto */
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.05);
+            --border-radius: 12px;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Cabeçalho */
+        header {
+            background-color: var(--white);
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+        
+        .cta-button {
+            background-color: var(--accent);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+        
+        .cta-button:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        
+        /* Seção Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--white) 0%, #fef6f8 100%);
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: var(--dark);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-image {
+            max-width: 300px;
+            margin: 40px auto 0;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 8px;
+        }
+        
+        /* Seção de Benefícios */
+        .benefits {
+            background-color: var(--white);
+            padding: 60px 0;
+            margin-bottom: 60px;
+            border-radius: var(--border-radius);
+        }
+        
+        .benefit-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            text-align: center;
+            padding: 25px;
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            background-color: #fef6f8;
+            transform: translateY(-3px);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        .benefit-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Conteúdo da página */
+        .page-content {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .page-content h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .page-content h3 {
+            color: var(--secondary);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        
+        .page-content ul {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .page-content li {
+            margin-bottom: 10px;
+        }
+        
+        .highlight {
+            background-color: #fef6f8;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            margin: 20px 0;
+        }
+        
+        .formula {
+            background-color: var(--light);
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-family: monospace;
+            margin: 15px 0;
+            display: inline-block;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .example-box {
+            background-color: #f9f7ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .back-button {
+            background-color: var(--light);
+            color: var(--dark);
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-button:hover {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+        
+        /* Página de Login */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 60vh;
+        }
+        
+        .login-box {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .login-box h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .form-options a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .form-options a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Página de Matérias */
+        .subjects {
+            margin-bottom: 80px;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+        }
+        
+        .subject-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .subject-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            border-left: 5px solid;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-5px);
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .subject-card.physics {
+            border-color: var(--primary);
+        }
+        
+        .subject-card.chemistry {
+            border-color: var(--secondary);
+        }
+        
+        .subject-card.biology {
+            border-color: var(--accent);
+        }
+        
+        .subject-icon {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            padding: 15px;
+            border-radius: 50%;
+            background-color: var(--light);
+        }
+        
+        .subject-card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+        
+        .topic-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .topic-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .topic-list li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Rodapé */
+        footer {
+            background-color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--dark);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--primary);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--accent);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+        
+        .footer-message {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--accent);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 99;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        /* Páginas de conteúdo (inicialmente ocultas) */
+        .content-page {
+            display: none;
+        }
+        
+        .content-page.active {
+            display: block;
+        }
+        
+        /* Modal de Aviso de Login */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .modal h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .modal p {
+            margin-bottom: 20px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .modal-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-button.primary {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+        
+        .modal-button.secondary {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        .modal-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .subject-cards, .benefit-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-content {
+                padding: 25px;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Modal de Aviso de Login -->
+    <div id="login-modal" class="modal-overlay" style="display: none;">
+        <div class="modal">
+            <h2>Bem-vindo ao GlowStudy!</h2>
+            <p>Para acessar todo o conteúdo exclusivo, faça login na sua conta ou crie uma nova.</p>
+            <div class="modal-buttons">
+                <button class="modal-button primary" onclick="showPage('login'); hideModal()">Fazer Login</button>
+                <button class="modal-button secondary" onclick="hideModal()">Continuar como Visitante</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Botão Voltar ao Topo -->
+    <div class="back-to-top" onclick="scrollToTop()">↑</div>
+    
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">💡</span>
+                <span>GlowStudy</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Início</a></li>
+                    <li><a href="#" class="nav-link" data-page="materias">Matérias</a></li>
+                    <li><a href="#" class="nav-link login-link" data-page="login">Login</a></li>
+                    <li><a href="#" class="nav-link" data-page="contato">Contato</a></li>
+                </ul>
+            </nav>
+            <button class="cta-button" onclick="showPage('materias')">Começar a estudar</button>
+        </div>
+    </header>
+    
+    <!-- Página Inicial -->
+    <div id="home" class="content-page active">
+        <!-- Seção Hero -->
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Aprenda Ciências de forma simples e organizada</h1>
+                <p>Resumos claros, organização por disciplina e design leve para tornar seu estudo mais eficiente e agradável.</p>
+                <button class="cta-button" onclick="showPage('materias')">Começar a estudar</button>
+                <div class="hero-image">
+                    <!-- Ilustração minimalista -->
+                    <div style="text-align: center; font-size: 4rem;">📚✨</div>
+                    <p>Conhecimento que ilumina seu caminho</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção de Benefícios -->
+        <section class="benefits">
+            <div class="container">
+                <h2 class="section-title">Vantagens do GlowStudy</h2>
+                <div class="benefit-cards">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📝</div>
+                        <h3>Resumos claros e diretos</h3>
+                        <p>Explicações objetivas sem complicações desnecessárias</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📚</div>
+                        <h3>Organização por disciplina</h3>
+                        <p>Encontre facilmente o conteúdo que precisa estudar</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🎨</div>
+                        <h3>Design leve e agradável</h3>
+                        <p>Interface limpa que facilita a concentração</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">💡</div>
+                        <h3>Exemplos práticos</h3>
+                        <p>Aplicações reais para fixar o conhecimento</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Página de Matérias -->
+    <div id="materias" class="content-page">
+        <div class="container">
+            <button class="back-button" onclick="showPage('home')">← Voltar para a página inicial</button>
+            <h2 class="section-title">Nossas Matérias</h2>
+            <div class="subject-cards">
+                <!-- Card de Física -->
+                <a href="#" class="subject-card physics" data-page="fisica">
+                    <div class="subject-icon">⚡</div>
+                    <h3>📘 Física</h3>
+                    <ul class="topic-list">
+                        <li>Eletrodinâmica</li>
+                        <li>Corrente elétrica</li>
+                        <li>Estudo dos resistores</li>
+                        <li>Associação de resistores</li>
+                        <li>Força magnética</li>
+                        <li>Medidores elétricos</li>
+                        <li>Geradores e receptores</li>
+                        <li>Circuitos elétricos</li>
+                    </ul>
+                </a>
+                
+                <!-- Card de Química -->
+                <a href="#" class="subject-card chemistry" data-page="quimica">
+                    <div class="subject-icon">🧪</div>
+                    <h3>🧪 Química</h3>
+                    <ul class="topic-list">
+                        <li>Efeito estufa e mudanças climáticas</li>
+                        <li>O que sabemos sobre o efeito estufa</li>
+                        <li>Medindo temperaturas de sistemas</li>
+                        <li>Anéis ressonantes</li>
+                    </ul>
+                </a>
+                
+                <!-- Card de Biologia -->
+                <a href="#" class="subject-card biology" data-page="biologia">
+                    <div class="subject-icon">🧬</div>
+                    <h3>🧬 Biologia</h3>
+                    <ul class="topic-list">
+                        <li>Polialelia</li>
+                        <li>Sexo</li>
+                        <li>Herança genética</li>
+                    </ul>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Página de Login -->
+    <div id="login" class="content-page">
+        <div class="container">
+            <button class="back-button" onclick="showPage('home')">← Voltar para a página inicial</button>
+            <div class="login-container">
+                <div class="login-box">
+                    <h2>Login para Inscritos</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Senha</label>
+                            <input type="password" id="password" required>
+                        </div>
+                        <div class="form-options">
+                            <label>
+                                <input type="checkbox"> Lembrar-me
+                            </label>
+                            <a href="#">Esqueci minha senha</a>
+                        </div>
+                        <button type="submit" class="cta-button" style="width: 100%;">Entrar</button>
+                    </form>
+                    <p style="text-align: center; margin-top: 20px;">
+                        Não tem uma conta? <a href="#" style="color: var(--primary);">Cadastre-se</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Página de Física -->
+    <div id="fisica" class="content-page">
+        <div class="container">
+            <button class="back-button" onclick="showPage('materias')">← Voltar para as matérias</button>
+            <div class="page-content">
+                <h2>📘 Física - Eletrodinâmica</h2>
+                
+                <h3>1. Corrente Elétrica</h3>
+                <p>A corrente elétrica representa o movimento ordenado de partículas carregadas (elétrons) através de um condutor quando submetido a uma diferença de potencial.</p>
+                <div class="formula">i = Q / Δt</div>
+                <p>Onde: 
+                    <br><strong>i</strong> = intensidade da corrente (Amperes - A)
+                    <br><strong>Q</strong> = carga elétrica total (Coulombs - C)
+                    <br><strong>Δt</strong> = intervalo de tempo (segundos - s)
+                </p>
+                <p>A corrente elétrica pode ser classificada em dois tipos principais:</p>
+                <ul>
+                    <li><strong>Corrente Contínua (CC)</strong>: Mantém sempre o mesmo sentido de fluxo. Exemplo: pilhas e baterias.</li>
+                    <li><strong>Corrente Alternada (CA)</strong>: Alterna periodicamente seu sentido. Exemplo: energia elétrica residencial.</li>
+                </ul>
+                <div class="highlight">💡 <strong>Dica importante:</strong> A corrente elétrica não se "gasta" ao longo do circuito. Em um fio condutor sem derivações, a corrente permanece constante. O que diminui é a energia das cargas, manifestada como queda de potencial.</div>
+                
+                <h3>2. Estudo dos Resistores & Lei de Ohm</h3>
+                <p>Resistores são componentes que convertem energia elétrica em energia térmica (Efeito Joule), oferecendo oposição à passagem da corrente elétrica.</p>
+                <div class="formula">U = R × i</div>
+                <p>Onde: 
+                    <br><strong>U</strong> = Diferença de Potencial - DDP (Volts - V)
+                    <br><strong>R</strong> = Resistência elétrica (Ohms - Ω)
+                    <br><strong>i</strong> = intensidade da corrente (Amperes - A)
+                </p>
+                <p>A resistência elétrica de um material depende de três fatores principais:</p>
+                <ul>
+                    <li><strong>Resistividade (ρ)</strong>: Propriedade intrínseca do material</li>
+                    <li><strong>Comprimento (L)</strong>: Quanto maior o comprimento, maior a resistência</li>
+                    <li><strong>Área da seção transversal (A)</strong>: Quanto maior a área, menor a resistência</li>
+                </ul>
+                <div class="formula">R = ρ × L / A</div>
+                <div class="example-box">
+                    <strong>Exemplo prático:</strong> Um resistor de 100Ω submetido a uma tensão de 12V permitirá a passagem de uma corrente de 0,12A (i = U/R = 12/100 = 0,12A). Se esse resistor for percorrido por essa corrente durante 5 minutos, a energia dissipada será de E = P × t = (U × i) × t = (12 × 0,12) × 300 = 432 J.
+                </div>
+                
+                <h3>3. Associação de Resistores</h3>
+                <p><strong>Associação em Série:</strong> Os resistores são conectados um após o outro, formando um único caminho para a corrente.</p>
+                <div class="formula">R<sub>eq</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub> + ... + R<sub>n</sub></div>
+                <p>Característica: A corrente é a mesma em todos os resistores, mas a tensão total se divide entre eles.</p>
+                
+                <p><strong>Associação em Paralelo:</strong> Os resistores são conectados aos mesmos dois pontos, oferecendo múltiplos caminhos para a corrente.</p>
+                <div class="formula">1/R<sub>eq</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + 1/R<sub>3</sub> + ... + 1/R<sub>n</sub></div>
+                <div class="highlight">💡 <strong>Para dois resistores em paralelo:</strong> R<sub>eq</sub> = (R<sub>1</sub> × R<sub>2</sub>) / (R<sub>1</sub> + R<sub>2</sub>)</div>
+                <p>Característica: A tensão é a mesma em todos os resistores, mas a corrente total se divide entre eles.</p>
+                
+                <h3>4. Força Magnética</h3>
+                <p>A força magnética atua sobre cargas elétricas em movimento quando estas se deslocam em uma região com campo magnético, exceto quando o movimento é paralelo às linhas do campo.</p>
+                <div class="formula">F<sub>mag</sub> = |q| × v × B × senθ</div>
+                <p>Onde: 
+                    <br><strong>q</strong> = carga elétrica (Coulombs)
+                    <br><strong>v</strong> = velocidade da carga (m/s)
+                    <br><strong>B</strong> = intensidade do campo magnético (Tesla)
+                    <br><strong>θ</strong> = ângulo entre os vetores velocidade e campo magnético
+                </p>
+                <p>A direção da força magnética é perpendicular tanto à velocidade da carga quanto ao campo magnético, seguindo a regra da mão direita.</p>
+                <div class="example-box">
+                    <strong>Aplicação prática:</strong> O funcionamento de motores elétricos baseia-se na força magnética que atua sobre condutores percorridos por corrente elétrica quando imersos em campo magnético. Esta força produz torque que faz o motor girar.
+                </div>
+                
+                <h3>5. Medidores Elétricos</h3>
+                <p><strong>Amperímetro:</strong> Instrumento para medir corrente elétrica. Deve ser conectado em série com o circuito. Possui resistência interna muito baixa para não alterar significativamente a corrente medida.</p>
+                <p><strong>Voltímetro:</strong> Instrumento para medir diferença de potencial (tensão). Deve ser conectado em paralelo com o componente. Possui resistência interna muito alta para não drenar corrente significativa do circuito.</p>
+                <p><strong>Ohmímetro:</strong> Instrumento para medir resistência elétrica. Funciona aplicando uma tensão conhecida e medindo a corrente resultante.</p>
+                <div class="highlight">⚠️ <strong>Cuidado:</strong> Nunca conecte um amperímetro em paralelo com um componente sob tensão, pois isso pode causar um curto-circuito e danificar o instrumento.</div>
+                
+                <h3>6. Geradores e Receptores</h3>
+                <p><strong>Gerador:</strong> Dispositivo que transforma outras formas de energia (química, mecânica) em energia elétrica.</p>
+                <div class="formula">U = E - r × i</div>
+                <p>Onde: 
+                    <br><strong>U</strong> = tensão nos terminais
+                    <br><strong>E</strong> = força eletromotriz (FEM)
+                    <br><strong>r</strong> = resistência interna
+                    <br><strong>i</strong> = corrente fornecida
+                </p>
+                
+                <p><strong>Receptor:</strong> Dispositivo que transforma energia elétrica em outras formas (mecânica, química).</p>
+                <div class="formula">U = E' + r' × i</div>
+                <p>Onde: 
+                    <br><strong>E'</strong> = força contraeletromotriz (FCEM)
+                    <br><strong>r'</strong> = resistência interna do receptor
+                </p>
+                
+                <h3>7. Circuitos Elétricos</h3>
+                <p>Circuitos elétricos são caminhos fechados por onde a corrente elétrica pode fluir. Podem ser analisados usando as Leis de Kirchhoff:</p>
+                <p><strong>Lei dos Nós (1ª Lei de Kirchhoff):</strong> A soma das correntes que entram em um nó é igual à soma das correntes que saem.</p>
+                <div class="formula">Σi<sub>entram</sub> = Σi<sub>saem</sub></div>
+                
+                <p><strong>Lei das Malhas (2ª Lei de Kirchhoff):</strong> A soma algébrica das diferenças de potencial em qualquer malha fechada é zero.</p>
+                <div class="formula">ΣU = 0</div>
+                
+                <div class="example-box">
+                    <strong>Análise de circuito:</strong> Para resolver circuitos complexos, podemos usar o método das malhas ou o método dos nós. Esses métodos permitem determinar todas as correntes e tensões no circuito a partir dos valores dos componentes e das fontes.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Página de Química -->
+    <div id="quimica" class="content-page">
+        <div class="container">
+            <button class="back-button" onclick="showPage('materias')">← Voltar para as matérias</button>
+            <div class="page-content">
+                <h2>🧪 Química - Efeito Estufa e Energia</h2>
+                
+                <h3>1. Efeito Estufa: Conceito Fundamental</h3>
+                <p>O efeito estufa é um fenômeno natural essencial para a manutenção da vida na Terra. Certos gases na atmosfera (chamados gases de efeito estufa - GEE) formam uma "capa" que permite a entrada de radiação solar, mas retém parte do calor irradiado pela superfície terrestre.</p>
+                <p>Principais gases de efeito estufa: Dióxido de carbono (CO₂), metano (CH₄), óxido nitroso (N₂O) e vapor d'água (H₂O).</p>
+                <div class="highlight">⚠️ <strong>Problema atual:</strong> O aquecimento global resulta da intensificação do efeito estufa devido ao aumento descontrolado da concentração desses gases na atmosfera, principalmente por atividades humanas como queima de combustíveis fósseis, desmatamento e agropecuária intensiva.</div>
+                
+                <h3>2. Medindo Temperaturas e Equilíbrio Térmico</h3>
+                <p>Quando dois corpos com temperaturas diferentes entram em contato, ocorre transferência de calor do corpo mais quente para o mais frio até que atinjam o equilíbrio térmico (mesma temperatura).</p>
+                <p>Princípio da conservação de energia (para sistemas isolados):</p>
+                <div class="formula">Q<sub>cedido</sub> = Q<sub>recebido</sub></div>
+                <p>Onde Q representa a quantidade de calor transferida.</p>
+                <div class="example-box">
+                    <strong>Relação com o efeito estufa:</strong> A Terra recebe energia continuamente do Sol. Em condições de equilibro, a energia absorvida iguala-se à energia irradiada de volta para o espaço. O aumento dos GEE desregula esse equilíbrio, fazendo com que mais energia fique retida, elevando a temperatura média do planeta.
+                </div>
+                
+                <h3>3. Anéis Ressonantes</h3>
+                <p>Os anéis ressonantes são representações utilizadas em química orgânica para descrever a estrutura de compostos aromáticos, como o benzeno (C₆H₆).</p>
+                <p>Estas representações mostram que as ligações duplas nestes compostos não estão fixas em posições específicas, mas sim deslocalizadas entre os átomos de carbono do anel. Esta deslocalização eletrônica confere uma estabilidade extraordinária às moléculas aromáticas.</p>
+                <div class="highlight">🔬 <strong>Hibridismo de ressonância:</strong> A seta de ressonância (↔) entre as estruturas indica que a molécula real não é nenhuma das formas representadas individualmente, mas sim um híbrido de ressonância com ligações intermediárias entre simples e dupla.</div>
+                
+                <h3>4. Mudanças Climáticas e Química Atmosférica</h3>
+                <p>As mudanças climáticas estão intrinsecamente relacionadas com alterações na composição química da atmosfera. O aumento da concentração de CO₂ resulta principalmente da queima de combustíveis fósseis, enquanto o metano (CH₄) tem como principais fontes a agropecuária e aterros sanitários.</p>
+                <p>O metano é particularmente preocupante porque tem um potencial de aquecimento global cerca de 25 vezes maior que o CO₂ em um período de 100 anos.</p>
+                
+                <h3>5. Soluções Químicas para o Problema Climático</h3>
+                <p>A química oferece várias soluções para mitigar as mudanças climáticas:</p>
+                <ul>
+                    <li><strong>Captura e armazenamento de carbono (CCS):</strong> Tecnologias para capturar CO₂ emitido por indústrias e armazená-lo geologicamente.</li>
+                    <li><strong>Combustíveis alternativos:</strong> Desenvolvimento de biocombustíveis, hidrogênio e outras fontes de energia com menor emissão de carbono.</li>
+                    <li><strong>Materiais sustentáveis:</strong> Criação de plásticos biodegradáveis, cimentos com menor pegada de carbono, etc.</li>
+                </ul>
+                
+                <div class="example-box">
+                    <strong>Fotossíntese artificial:</strong> Pesquisadores estão desenvolvendo sistemas que imitam a fotossíntese natural para converter CO₂ e água em combustíveis usando energia solar. Esta tecnologia poderia ajudar a reduzir os níveis de CO₂ atmosférico enquanto produz energia limpa.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Página de Biologia -->
+    <div id="biologia" class="content-page">
+        <div class="container">
+            <button class="back-button" onclick="showPage('materias')">← Voltar para as matérias</button>
+            <div class="page-content">
+                <h2>🧬 Biologia - Genética</h2>
+                
+                <h3>1. Polialelia (Alemelismo Múltiplo)</h3>
+                <p>A polialelia ocorre quando um mesmo gene apresenta mais de duas formas alélicas (alelos) na população. Diferente da herança mendeliana simples (com apenas dois alelos), a polialelia permite uma maior variedade de fenótipos.</p>
+                <p><strong>Exemplo clássico:</strong> Herança da cor da pelagem em coelhos.</p>
+                <ul>
+                    <li><strong>C</strong> (selvagem/aguti) - dominante sobre todos</li>
+                    <li><strong>c<sup>ch</sup></strong> (chinchila) - dominante sobre c<sup>h</sup> e c</li>
+                    <li><strong>c<sup>h</sup></strong> (himalaia) - dominante sobre c</li>
+                    <li><strong>c</strong> (albino) - recessivo em relação a todos</li>
+                </ul>
+                <div class="highlight">🐇 <strong>Importante:</strong> O albinismo (cc) só se manifesta quando o indivíduo apresenta dois alelos recessivos c, sendo recessivo em relação a todos os outros alelos da série.</div>
+                
+                <h3>2. Determinação do Sexo</h3>
+                <p>Os sistemas de determinação sexual variam entre diferentes grupos de organismos:</p>
+                <p><strong>Sistema XY:</strong> Presente em mamíferos (incluindo humanos), Drosophila (mosca-da-fruta).</p>
+                <ul>
+                    <li>Machos: <strong>XY</strong> (heterogaméticos - produzem dois tipos de gametas)</li>
+                    <li>Fêmeas: <strong>XX</strong> (homogaméticas)</li>
+                </ul>
+                
+                <p><strong>Sistema ZW:</strong> Presente em aves, borboletas e alguns peixes.</p>
+                <ul>
+                    <li>Machos: <strong>ZZ</strong> (homogaméticos)</li>
+                    <li>Fêmeas: <strong>ZW</strong> (heterogaméticas - a fêmea é que determina o sexo da prole)</li>
+                </ul>
+                
+                <div class="example-box">
+                    <strong>Curiosidade:</strong> Em alguns répteis, a temperatura de incubação dos ovos determina o sexo dos embriões, demonstrando que fatores ambientais também podem influenciar a determinação sexual.
+                </div>
+                
+                <h3>3. Herança Ligada ao Sexo</h3>
+                <p>Refere-se a genes localizados nos cromossomos sexuais (X ou Y), que apresentam padrões de herança específicos.</p>
+                <p><strong>Herança Ligada ao Cromossomo X (mais comum):</strong> Genes localizados no cromossomo X sem correspondente no Y.</p>
+                <p>Exemplos: Daltonismo, hemofilia, distrofia muscular de Duchenne.</p>
+                
+                <div class="highlight">🧬 <strong>Características da herança ligada ao X:</strong>
+                    <br>1. <strong>Herança cruzada:</strong> Homem afetado transmite o gene para todas as filhas (que serão portadoras)
+                    <br>2. <strong>Maior incidência em homens:</strong> Como possuem apenas um cromossomo X, basta um alelo recessivo para manifestar a condição
+                    <br>3. <strong>Mulheres portadoras:</strong> Podem transmitir o gene sem manifestar a condição (precisam de dois alelos recessivos)
+                </div>
+                
+                <p><strong>Herança Ligada ao Cromossomo Y (holândrica):</strong> Genes exclusivos do cromossomo Y, como o gene SRY responsável pela determinação do sexo masculino. Apenas homens são afetados e transmitem a característica para todos os filhos homens.</p>
+                
+                <h3>4. Herança Mitocondrial</h3>
+                <p>As mitocôndrias possuem seu próprio DNA (DNAmt) e são herdadas exclusivamente da mãe, pois as mitocôndrias do espermatozoide geralmente não penetram no óvulo durante a fertilização.</p>
+                <p>Características da herança mitocondrial:</p>
+                <ul>
+                    <li>Apenas as mães transmitem doenças mitocondriais para seus filhos (de ambos os sexos)</li>
+                    <li>Os pais não transmitem doenças mitocondriais para seus filhos</li>
+                    <li>Todas as filhas de uma mulher afetada transmitirão a condição para seus filhos</li>
+                </ul>
+                
+                <h3>5. Epigenética</h3>
+                <p>A epigenética estuda modificações na expressão gênica que não envolvem alterações na sequência de DNA. Essas modificações podem ser herdadas e influenciadas por fatores ambientais.</p>
+                <p>Principais mecanismos epigenéticos:</p>
+                <ul>
+                    <li><strong>Metilação do DNA:</strong> Adição de grupos metil às bases de citosina, geralmente suprimindo a expressão gênica</li>
+                    <li><strong>Modificação de histonas:</strong> Alterações químicas nas proteínas histonas que envolvem o DNA, afetando sua acessibilidade</li>
+                    <li><strong>RNA não codificante:</strong> Moléculas de RNA que regulam a expressão gênica sem serem traduzidas em proteínas</li>
+                </ul>
+                
+                <div class="example-box">
+                    <strong>Exemplo de epigenética:</strong> Estudos com gêmeos idênticos (que possuem o mesmo DNA) mostraram que, com o tempo, eles desenvolvem diferenças em seus padrões epigenéticos devido a exposições ambientais diferentes, o que pode explicar por que um desenvolve uma doença e o outro não.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Página de Contato -->
+    <div id="contato" class="content-page">
+        <div class="container">
+            <button class="back-button" onclick="showPage('home')">← Voltar para a página inicial</button>
+            <div class="page-content">
+                <h2>📞 Contato</h2>
+                <p>Entre em contato conosco para tirar dúvidas, dar sugestões ou reportar problemas.</p>
+                
+                <div class="highlight">
+                    <h3>Informações de Contato</h3>
+                    <p><strong>Email:</strong> contato@glowstudy.com</p>
+                    <p><strong>Telefone:</strong> (99) 99217-6668</p>
+                </div>
+                
+                <h3>Redes Sociais</h3>
+                <p>Siga-nos nas redes sociais para ficar por dentro das novidades:</p>
+                
+                <div class="social-icons" style="justify-content: flex-start; margin: 20px 0;">
+                    <a href="https://www.instagram.com/agathafrnds_/#" class="social-icon" target="_blank">ig</a>
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">t</a>
+                    <a href="#" class="social-icon">in</a>
+                </div>
+                
+                <h3>Envie uma mensagem</h3>
+                <form style="margin-top: 20px;">
+                    <div style="margin-bottom: 15px;">
+                        <label for="nome" style="display: block; margin-bottom: 5px; font-weight: bold;">Nome:</label>
+                        <input type="text" id="nome" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label for="email" style="display: block; margin-bottom: 5px; font-weight: bold;">Email:</label>
+                        <input type="email" id="email" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label for="mensagem" style="display: block; margin-bottom: 5px; font-weight: bold;">Mensagem:</label>
+                        <textarea id="mensagem" rows="5" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"></textarea>
+                    </div>
+                    <button type="submit" class="cta-button">Enviar mensagem</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#" data-page="home">Início</a>
+                <a href="#" data-page="materias">Matérias</a>
+                <a href="#" class="footer-login-link" data-page="login">Login</a>
+                <a href="#" data-page="contato">Contato</a>
+            </div>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/agathafrnds_/#" class="social-icon" target="_blank">ig</a>
+                <a href="#" class="social-icon">f</a>
+                <a href="#" class="social-icon">t</a>
+                <a href="#" class="social-icon">in</a>
+            </div>
+            <p class="footer-message">GlowStudy - Iluminando seu caminho do conhecimento</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Estado de login (inicialmente false)
+        let userLoggedIn = false;
+        
+        // Função para mostrar o modal de login
+        function showLoginModal() {
+            document.getElementById('login-modal').style.display = 'flex';
+        }
+        
+        // Função para ocultar o modal
+        function hideModal() {
+            document.getElementById('login-modal').style.display = 'none';
+        }
+        
+        // Mostrar modal após um pequeno delay ao carregar a página
+        window.addEventListener('load', function() {
+            setTimeout(showLoginModal, 500);
+        });
+        
+        // Função para mostrar uma página específica
+        function showPage(pageId) {
+            // Oculta todas as páginas
+            document.querySelectorAll('.content-page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Mostra a página solicitada
+            document.getElementById(pageId).classList.add('active');
+            
+            // Atualiza a navegação
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Rolagem para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Função para realizar login
+        function performLogin() {
+            userLoggedIn = true;
+            // Oculta os links de login
+            document.querySelectorAll('.login-link, .footer-login-link').forEach(link => {
+                link.style.display = 'none';
+            });
+            // Mostra mensagem de boas-vindas
+            alert('Login realizado com sucesso! Bem-vindo ao GlowStudy.');
+            // Redireciona para a página inicial
+            showPage('home');
+        }
+        
+        // Configura os links de navegação
+        document.querySelectorAll('.nav-link, .subject-card, .footer-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page') || this.getAttribute('href').substring(1);
+                if (pageId) {
+                    showPage(pageId);
+                }
+            });
+        });
+        
+        // Função para voltar ao topo
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Mostrar/ocultar botão de voltar ao topo
+        window.addEventListener('scroll', function() {
+            const backToTopButton = document.querySelector('.back-to-top');
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        // Adicionar evento de clique para os botões CTA
+        document.querySelectorAll('.cta-button').forEach(button => {
+            if (!button.getAttribute('onclick') && !button.getAttribute('type')) {
+                button.addEventListener('click', function() {
+                    // Rolagem suave para a seção de matérias
+                    document.querySelector('.subjects').scrollIntoView({ 
+                        behavior: 'smooth' 
+                    });
+                });
+            }
+        });
+        
+        // Prevenir envio do formulário
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (this.id === 'login-form') {
+                    performLogin();
+                } else {
+                    alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+                }
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>
