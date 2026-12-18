@@ -1,18 +1,18 @@
-# GlowStudy · ciências no navegador
+# GlowStudy · Science in the browser
 
-Protótipo educacional em um arquivo HTML. A navegação entre telas e a janela de login usam JavaScript no próprio navegador.
+A single-file educational prototype. JavaScript handles screen navigation and the sign-in dialog.
 
-## No terminal
+## Terminal
 
-Na raiz do repositório, execute os comandos abaixo.
+Run these commands from the repository root.
 
 ```sh
-# Python 3 · Ctrl+C encerra o servidor
+# Python 3 · Press Ctrl+C to stop the server
 python -m http.server 8000 --bind 127.0.0.1 --directory "."
 ```
 
-## Notas de desenvolvimento
+## Development notes
 
-Abra [a página local](http://127.0.0.1:8000/index.html). Abra a janela de login e conclua o fluxo com dados fictícios. Recarregue a aba e observe o estado inicial. `performLogin()` altera `userLoggedIn` em memória. O exercício simula a interface de uma sessão e não valida credenciais.
+Open the [local preview](http://127.0.0.1:8000/index.html). Complete the sign-in flow with dummy data, then refresh the tab. The function `performLogin()` updates `userLoggedIn` in memory. This mock session has no credential verification.
 
-Para investigar uma tela que desapareceu, coloque um ponto de parada em `showPage(pageId)` e compare o argumento com o ID do elemento esperado.
+If a screen disappears, set a breakpoint in `showPage(pageId)` and compare its argument with the expected element ID.
